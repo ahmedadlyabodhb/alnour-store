@@ -201,7 +201,9 @@ h1 .hl{
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
 }
 .card-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px}
-.price{display:flex;align-items:baseline;gap:4px;flex-wrap:nowrap;white-space:nowrap}
+.price{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.card .price s{flex-basis:100%;margin-inline-start:0}
+.price-lg{flex-wrap:nowrap;white-space:nowrap}
 .price .amount{font-size:17px;font-weight:600;letter-spacing:-.4px}
 .price .cur{font-size:11.5px;color:var(--muted);font-weight:600}
 .price s{font-size:10.5px;color:#a29684;font-weight:400;margin-inline-start:1px;letter-spacing:-.2px}
