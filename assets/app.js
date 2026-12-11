@@ -1,8 +1,6 @@
 /* معرض النور — صفحة تجريبية لمتجر أجهزة منزلية
    طلب واحد: تصفية، تفاصيل جهاز، سلة، ورسالة واتساب جاهزة. */
 
-const DEMO_WA = '201000000000'; // رقم تجريبي للعرض فقط
-const WA_INTRO = 'السلام عليكم، عايز أستفسر عن جهاز من معرض النور.';
 
 const CATS = [
   { id: 'all',   label: 'الكل' },
@@ -304,18 +302,18 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
 }
 
-/* ---------------- WhatsApp ---------------- */
-function waLink(text) {
-  return `https://wa.me/${DEMO_WA}?text=${encodeURIComponent(text)}`;
-}
+/* ---------------- order preview (no external links) ---------------- */
+const SAMPLE_ORDER = [{ id: 'fridge-16', qty: 1 }, { id: 'iron-steam', qty: 1 }];
 
-function orderMessage() {
+function messageFor(items) {
   const lines = ['طلب جديد من موقع معرض النور', ''];
-  cart.forEach((it, i) => {
+  let total = 0;
+  items.forEach((it, i) => {
     const p = byId(it.id);
+    total += p.price * it.qty;
     lines.push(`${i + 1}) ${p.name} — ${it.qty} × ${fmt(p.price)} = ${fmt(p.price * it.qty)} ج.م`);
   });
-  lines.push('', `الإجمالي: ${fmt(cartTotal())} ج.م`);
+  lines.push('', `الإجمالي: ${fmt(total)} ج.م`);
   const name = $('#cName').value.trim();
   const addr = $('#cAddr').value.trim();
   const note = $('#cNote').value.trim();
@@ -323,6 +321,19 @@ function orderMessage() {
   if (addr) lines.push(`العنوان: ${addr}`);
   if (note) lines.push(`ملاحظات: ${note}`);
   return lines.join('\n');
+}
+
+const preview = $('#preview');
+function openPreview() {
+  const items = cart.length ? cart : SAMPLE_ORDER;
+  $('#pvText').textContent = messageFor(items);
+  preview.setAttribute('aria-hidden', 'false');
+  lock(true);
+  preview.querySelector('.sheet-x').focus();
+}
+function closePreview() {
+  preview.setAttribute('aria-hidden', 'true');
+  if (cartEl.getAttribute('aria-hidden') === 'true' && sheet.getAttribute('aria-hidden') === 'true') lock(false);
 }
 
 /* ---------------- events ---------------- */
@@ -366,16 +377,17 @@ $('#sheetAdd').addEventListener('click', () => {
 
 $('#sendWa').addEventListener('click', () => {
   if (!cart.length) return;
-  window.open(waLink(orderMessage()), '_blank', 'noopener');
+  openPreview();
 });
 
-$('#heroWa').href = waLink(WA_INTRO);
-$('#shopWa').href = waLink(WA_INTRO);
+$('#shopWa').addEventListener('click', openPreview);
+preview.addEventListener('click', e => { if (e.target.closest('[data-close-pv]')) closePreview(); });
 $('#year').textContent = new Date().getFullYear();
 
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
-  if (sheetProduct) closeSheet();
+  if (preview.getAttribute('aria-hidden') === 'false') closePreview();
+  else if (sheetProduct) closeSheet();
   else if (cartEl.getAttribute('aria-hidden') === 'false') closeCart();
 });
 

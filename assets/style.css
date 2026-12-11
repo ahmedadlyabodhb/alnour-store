@@ -64,6 +64,12 @@ button{font:inherit;color:inherit;cursor:pointer}
 .skip:focus{inset-inline-start:12px;top:8px;background:#fff;padding:10px 14px;border-radius:10px;z-index:80}
 
 /* ---------- strip ---------- */
+.demobar{
+  background:#a85c14;color:#fff8ee;font-size:12.5px;line-height:1.5;
+  text-align:center;padding:8px 16px;
+}
+.demobar strong{font-weight:600}
+
 .strip{background:var(--teal-dark);color:#e9f3ef;font-size:12.5px}
 .strip-inner{display:flex;align-items:center;justify-content:center;gap:10px;min-height:36px;flex-wrap:wrap;padding:6px 18px}
 .strip .dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.45)}
@@ -288,6 +294,26 @@ h1 .hl{
 .qty span{min-width:28px;text-align:center;font-weight:600;font-size:15px}
 .sheet-hint{text-align:center;font-size:12.5px;color:var(--muted);margin-top:10px}
 
+/* order preview */
+.pv-panel{
+  position:absolute;inset-inline:0;bottom:0;max-height:90vh;overflow:auto;
+  background:#fff;border-radius:22px 22px 0 0;padding:22px 18px 24px;
+  animation:up .26s cubic-bezier(.2,.8,.25,1);
+}
+.pv-panel h2{font-size:19px;padding-inline-end:36px}
+.pv-sub{margin-top:6px;font-size:13.5px;color:var(--muted)}
+.pv-chat{margin-top:16px;background:#e7f2ec;border-radius:16px;padding:12px}
+.pv-bubble{
+  background:#fff;border-radius:14px 14px 4px 14px;padding:12px 14px;
+  font-size:13.5px;line-height:1.9;white-space:pre-wrap;word-break:break-word;
+  box-shadow:0 1px 3px rgba(22,36,31,.08);direction:rtl;
+}
+.pv-note{
+  margin-top:14px;font-size:12.5px;line-height:1.7;color:#7a5a20;
+  background:#fdf4e3;border:1px solid #f1e2c4;border-radius:12px;padding:10px 12px;
+}
+.pv-panel .btn{margin-top:16px}
+
 /* ---------- cart drawer ---------- */
 .drawer{
   position:fixed;top:0;bottom:0;right:0;width:min(400px,100%);
@@ -377,6 +403,7 @@ body.locked{overflow:hidden}
     animation:none;
   }
   .sheet-media{aspect-ratio:auto;height:100%}
+  .pv-panel{inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:min(540px,92vw);border-radius:20px;animation:none}
   .sheet-body{padding:26px 26px 28px;overflow:auto}
   .hero-inner{padding:74px 18px 66px}
   .lede{font-size:17px}

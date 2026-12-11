@@ -9,10 +9,14 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/favicon.svg">
 <link rel="preload" href="assets/fonts/plex-600-arabic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=9">
+<link rel="stylesheet" href="assets/style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#products">تخطَّ إلى الأجهزة</a>
+
+<div class="demobar" role="note">
+  <strong>نسخة تجريبية للعرض</strong> — المحل والأسعار خيالية، ومفيش أي طلب بيتبعت من الصفحة دي.
+</div>
 
 <div class="strip">
   <div class="wrap strip-inner">
@@ -61,7 +65,7 @@
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#products">اتفرج على الأجهزة</a>
-        <a class="btn btn-ghost" id="heroWa" href="#" target="_blank" rel="noopener">كلّمنا على واتساب</a>
+        <a class="btn btn-ghost" href="#how">إزاي بيوصل الطلب</a>
       </div>
       <ul class="hero-points">
         <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v8H3zM14 10h4l3 3v2h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>توصيل داخل ملوي والمنيا</li>
@@ -101,7 +105,7 @@
         </li>
         <li>
           <span class="step-n">2</span>
-          <div><h3>ابعته على واتساب</h3><p>دوس «أرسل الطلب على واتساب». الرسالة بتتكتب لوحدها وفيها كل الأجهزة والإجمالي.</p></div>
+          <div><h3>ابعته على واتساب</h3><p>دوس «أرسل الطلب على واتساب». الرسالة بتتكتب لوحدها وفيها كل الأجهزة والإجمالي — وفي النسخة التجريبية دي بتشوفها معاينة على الصفحة.</p></div>
         </li>
         <li>
           <span class="step-n">3</span>
@@ -121,8 +125,8 @@
       <div class="shop-card">
         <p class="shop-card-title">عندك سؤال عن جهاز؟</p>
         <p>ابعتلنا على واتساب وإحنا نرد عليك بالمقاس والسعر والموجود.</p>
-        <p class="shop-demo">واتساب المعرض (رقم تجريبي للعرض): <span class="num">0100 000 0000</span></p>
-        <a class="btn btn-wa" id="shopWa" href="#" target="_blank" rel="noopener">افتح واتساب</a>
+        <p class="shop-demo">في النسخة الحقيقية، الزرار ده بيفتح واتساب على رقم المحل.</p>
+        <button class="btn btn-primary" id="shopWa" type="button">شوف معاينة الطلب</button>
       </div>
     </div>
   </section>
@@ -131,7 +135,7 @@
 <footer class="foot">
   <div class="wrap foot-inner">
     <p>© <span id="year"></span> معرض النور للأجهزة المنزلية — ملوي، المنيا.</p>
-    <p class="foot-note">صفحة تجريبية للعرض: الأسماء والأسعار هنا للتوضيح فقط. رقم الواتساب في الأزرار (0100 000 0000) رقم تجريبي مش حقيقي، وبيتغيّر لرقم المحل قبل النشر.</p>
+    <p class="foot-note">صفحة تجريبية للعرض: الأسماء والأسعار هنا للتوضيح فقط، ومفيش أي طلب بيتبعت من الصفحة دي. في النسخة الحقيقية الزرار بيفتح واتساب على رقم المحل.</p>
   </div>
 </footer>
 
@@ -172,18 +176,30 @@
   <div class="drawer-body" id="cartItems"></div>
   <div class="drawer-foot">
     <div class="fields">
-      <label>الاسم <input id="cName" type="text" autocomplete="name" placeholder="اسمك"></label>
-      <label>العنوان <input id="cAddr" type="text" autocomplete="street-address" placeholder="الشارع والعلامة"></label>
+      <label>الاسم <input id="cName" type="text" autocomplete="name" value="محمد سعيد" placeholder="اسمك"></label>
+      <label>العنوان <input id="cAddr" type="text" autocomplete="street-address" value="شارع الجمهورية، ملوي" placeholder="الشارع والعلامة"></label>
       <label>ملاحظات <textarea id="cNote" rows="2" placeholder="أي حاجة تحب تقولها (اختياري)"></textarea></label>
     </div>
     <div class="cart-total"><span>الإجمالي</span><b id="cartTotal">0</b><span class="cur">ج.م</span></div>
     <button class="btn btn-wa btn-block" id="sendWa" type="button">أرسل الطلب على واتساب</button>
-    <p class="hint">هيفتح واتساب برسالة فيها طلبك كامل — تبعتلها زي ما هي. (الرقم تجريبي في النسخة دي)</p>
+    <p class="hint">هيفتح معاينة الرسالة اللي المحل هيستقبلها. (النسخة التجريبية مش بتفتح واتساب)</p>
   </div>
 </aside>
+<div class="sheet" id="preview" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pvTitle">
+  <div class="sheet-backdrop" data-close-pv></div>
+  <div class="pv-panel" role="document">
+    <button class="sheet-x" type="button" data-close-pv aria-label="إغلاق">×</button>
+    <h2 id="pvTitle">الرسالة اللي المحل هيستقبلها</h2>
+    <p class="pv-sub">دي معاينة الرسالة زي ما هتوصل على واتساب المحل بالظبط.</p>
+    <div class="pv-chat"><div class="pv-bubble" id="pvText"></div></div>
+    <p class="pv-note">دي نسخة تجريبية: مفيش أي رسالة بتتبعت، والزرار مش بيفتح واتساب. في النسخة الحقيقية بيفتح واتساب على رقم المحل برسالة جاهزة زي دي.</p>
+    <button class="btn btn-primary btn-block" type="button" data-close-pv>تمام</button>
+  </div>
+</div>
+
 <div class="scrim" id="scrim" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="assets/app.js?v=9"></script>
+<script src="assets/app.js?v=10"></script>
 </body>
 </html>
