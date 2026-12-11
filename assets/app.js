@@ -287,7 +287,7 @@ function openSheet(id) {
   $('#qVal').textContent = '1';
   $('#sheetSpecs').innerHTML = p.specs.map(s => `<li>${s}</li>`).join('');
   sheet.setAttribute('aria-hidden', 'false');
-  scrim.hidden = false; lock(true);
+  lock(true);
   sheet.querySelector('.sheet-x').focus();
 }
 function closeSheet() {
