@@ -325,6 +325,7 @@ function messageFor(items) {
 
 const preview = $('#preview');
 function openPreview() {
+  if (cartEl.getAttribute('aria-hidden') === 'false') closeCart();
   const items = cart.length ? cart : SAMPLE_ORDER;
   $('#pvText').textContent = messageFor(items);
   preview.setAttribute('aria-hidden', 'false');
