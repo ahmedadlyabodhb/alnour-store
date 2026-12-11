@@ -120,6 +120,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   mask-image:linear-gradient(180deg,rgba(0,0,0,.5),transparent 70%);
 }
 .hero-inner{position:relative;z-index:1;padding:44px 18px 40px}
+.hero-visual{display:none}
 .eyebrow{
   font-size:12.5px;color:var(--teal);font-weight:600;letter-spacing:.2px;
   display:inline-flex;align-items:center;gap:8px;
@@ -351,6 +352,18 @@ body.locked{overflow:hidden}
   .steps{grid-template-columns:repeat(3,1fr)}
   .shop-inner{grid-template-columns:1.2fr .8fr;align-items:start}
   .hero-inner{padding:58px 18px 52px}
+}
+@media (min-width:900px){
+  .hero-inner{display:grid;grid-template-columns:1.08fr .92fr;gap:30px;align-items:center;padding-top:70px;padding-bottom:64px}
+  .hero-visual{display:block;position:relative;height:340px}
+  .hv-card{
+    position:absolute;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    box-shadow:0 24px 44px -28px rgba(22,36,31,.55);
+  }
+  .hv-card img{width:100%;height:100%;object-fit:cover}
+  .hv-a{width:180px;height:180px;top:8px;left:130px;transform:rotate(-4deg)}
+  .hv-b{width:152px;height:152px;top:150px;left:18px;transform:rotate(3.5deg)}
+  .hv-c{width:142px;height:142px;top:186px;left:214px;transform:rotate(-2deg)}
 }
 @media (min-width:820px){
   .topnav{display:flex}
